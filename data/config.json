@@ -1,16 +1,5 @@
 {
   "startDate": "2021-12-31T00:00:00",
   "dailyNotesStartDate": "2026-08-29",
-  "youtubeVideoId": "VoEsEC2CLgE",
-  "cloudinary": {
-    "cloudName": "YOUR_CLOUD_NAME",
-    "uploadPreset": "YOUR_UPLOAD_PRESET",
-    "folder": "my-lovee"
-  },
-  "photoSlots": [
-    { "emoji": "💑", "label": "Our First Date" },
-    { "emoji": "🌅", "label": "Beautiful Moments" },
-    { "emoji": "🎉", "label": "Celebrations" },
-    { "emoji": "❤️", "label": "Forever Us" }
-  ]
+  "youtubeVideoId": "VoEsEC2CLgE"
 }

@@ -117,36 +117,9 @@
     .tl-item.reveal, .tl-item:nth-child(even).reveal { transform: translateY(30px); }
 }
 
-/* ---- Gallery ------------------------------------------------------------- */
-
-.gallery { background: linear-gradient(180deg, var(--wine), var(--deep)); }
-
-.gallery-grid {
-    max-width: 1200px; margin: 50px auto 0;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 24px;
-}
-
-.photo-slot {
-    position: relative; aspect-ratio: 1; display: grid; place-items: center;
-    cursor: pointer; font-size: 4em; border-style: dashed;
-}
-.photo-slot.has-photo { border-style: solid; }
-.photo-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-@media (hover: hover) { .photo-slot:hover { transform: scale(1.03); } .photo-slot:hover img { transform: scale(1.08); } }
-
-.photo-placeholder { text-align: center; color: var(--gold-soft); position: relative; }
-.photo-placeholder small { display: block; margin-top: 10px; font-size: 0.3em; font-style: italic; color: var(--text-soft); }
-
-.photo-delete {
-    position: absolute; top: 8px; right: 8px; z-index: 2;
-    width: 34px; height: 34px; border-radius: 50%; font-size: 1.3em; line-height: 1;
-    background: rgba(0, 0, 0, 0.65); color: #fff; transition: background 0.2s;
-}
-.photo-delete:hover { background: rgba(220, 40, 40, 0.9); }
-
 /* ---- Time together ------------------------------------------------------- */
 
-.countdown { background: linear-gradient(180deg, var(--deep), var(--wine)); }
+.countdown { background: linear-gradient(180deg, var(--wine), var(--deep)); }
 
 .countdown-timer { display: flex; justify-content: center; gap: clamp(12px, 3vw, 30px); flex-wrap: wrap; margin-top: 50px; }
 
@@ -158,7 +131,7 @@
 
 /* ---- Daily notes --------------------------------------------------------- */
 
-.daily { background: linear-gradient(180deg, var(--wine), var(--black)); }
+.daily { background: linear-gradient(180deg, var(--deep), var(--black)); }
 
 .daily-grid {
     max-width: 820px; margin: 50px auto 0;
@@ -222,49 +195,68 @@
 .final p { max-width: 600px; margin: 0 auto; font-size: 1.4em; font-style: italic; line-height: 1.9; color: var(--text-soft); }
 .final .signature { margin-top: 40px; font-family: var(--font-script); font-size: 2.2em; font-style: normal; color: var(--gold); }
 
-/* Photo slot hit-areas are divs with role=button */
-.photo-slot:focus-visible { outline-offset: 4px; }
 
-/* ---- Love line-art on the page edges ------------------------------------ */
-/* Each section gets a left and right ornament (assets/art/*.svg) via CSS vars. */
+
+/* ---- Gilded love art on the page edges ---------------------------------- */
+/* Each section gets a left and right piece from assets/art/ via CSS vars.     */
 
 .section, .hero { isolation: isolate; }
 
-.section::before, .section::after,
-.hero .orn-l, .hero .orn-r {
+.section::before, .section::after, .hero .orn-l, .hero .orn-r {
     content: '';
     position: absolute;
     z-index: -1;
     pointer-events: none;
-    width: var(--orn-w, clamp(90px, 13vw, 190px));
-    aspect-ratio: var(--orn-ratio, 160 / 600);
     background: no-repeat center / contain;
-    opacity: 0.22;
-    filter: drop-shadow(0 0 6px rgba(205, 164, 94, 0.35));
-    animation: ornFloat 9s ease-in-out infinite;
+    opacity: 0.42;
+    filter: drop-shadow(0 0 10px rgba(205, 164, 94, 0.25));
+    animation: ornFloat 10s ease-in-out infinite;
 }
 
-.section::before, .hero .orn-l { left: clamp(4px, 2vw, 40px); top: 12%; background-image: var(--orn-left); }
-.section::after,  .hero .orn-r { right: clamp(4px, 2vw, 40px); bottom: 10%; background-image: var(--orn-right); transform: scaleX(-1); animation-delay: -4.5s; }
+.section::before, .hero .orn-l {
+    left: clamp(0px, 1.5vw, 36px); top: 10%;
+    width: var(--l-w, var(--w-tall)); aspect-ratio: var(--l-r, var(--r-tall));
+    background-image: var(--l-art, var(--art-branch));
+}
+.section::after, .hero .orn-r {
+    right: clamp(0px, 1.5vw, 36px); bottom: 8%;
+    width: var(--r-w, var(--w-tall)); aspect-ratio: var(--r-r, var(--r-tall));
+    background-image: var(--r-art, var(--art-branch));
+    transform: scaleX(-1);
+    animation-delay: -5s;
+}
 
-@keyframes ornFloat { 50% { translate: 0 -14px; rotate: 1.5deg; } }
+@keyframes ornFloat { 50% { translate: 0 -12px; rotate: 1deg; } }
 
-.section::before { --orn-ratio: var(--orn-l-ratio, 160 / 600); }
-.section::after  { --orn-ratio: var(--orn-r-ratio, 160 / 600); }
+:root {
+    --art-branch: url('../assets/art/rose-branch.svg');
+    --art-heart:  url('../assets/art/filigree-heart.svg');
+    --art-swans:  url('../assets/art/swans.svg');
+    --art-wreath: url('../assets/art/rose-wreath.svg');
+    --w-tall: clamp(110px, 12vw, 200px);  --r-tall: 220 / 920;
+    --w-heart: clamp(150px, 16vw, 270px); --r-heart: 320 / 360;
+    --w-swans: clamp(170px, 19vw, 320px); --r-swans: 320 / 270;
+    --w-wreath: clamp(120px, 13vw, 220px); --r-wreath: 230 / 400;
+}
 
-.hero .orn-l { background-image: url('../assets/art/rose-vine.svg'); top: 8%; }
-.hero .orn-r { background-image: url('../assets/art/rose-vine.svg'); bottom: 6%; }
+.reasons { --l-art: var(--art-heart); --l-w: var(--w-heart); --l-r: var(--r-heart);
+           --r-art: var(--art-wreath); --r-w: var(--w-wreath); --r-r: var(--r-wreath); }
+.timeline-section { /* tall rose branches on both sides */ }
+.countdown { --l-art: var(--art-swans); --l-w: var(--w-swans); --l-r: var(--r-swans);
+             --r-art: var(--art-heart); --r-w: var(--w-heart); --r-r: var(--r-heart); }
+.daily { --l-art: var(--art-wreath); --l-w: var(--w-wreath); --l-r: var(--r-wreath);
+         --r-art: var(--art-wreath); --r-w: var(--w-wreath); --r-r: var(--r-wreath); }
+.poems { --r-art: var(--art-wreath); --r-w: var(--w-wreath); --r-r: var(--r-wreath); }
+.special { --l-art: var(--art-heart); --l-w: var(--w-heart); --l-r: var(--r-heart);
+           --r-art: var(--art-swans); --r-w: var(--w-swans); --r-r: var(--r-swans); }
+.final { --l-art: var(--art-wreath); --l-w: var(--w-wreath); --l-r: var(--r-wreath);
+         --r-art: var(--art-wreath); --r-w: var(--w-wreath); --r-r: var(--r-wreath); }
 
-.reasons        { --orn-left: url('../assets/art/hearts-arrow.svg'); --orn-l-ratio: 220 / 200; --orn-right: url('../assets/art/flourish.svg'); --orn-r-ratio: 200 / 420; }
-.timeline-section { --orn-left: url('../assets/art/rose-vine.svg'); --orn-right: url('../assets/art/rose-vine.svg'); }
-.gallery        { --orn-left: url('../assets/art/letter.svg'); --orn-l-ratio: 1; --orn-right: url('../assets/art/hearts-arrow.svg'); --orn-r-ratio: 220 / 200; }
-.countdown      { --orn-left: url('../assets/art/infinity.svg'); --orn-l-ratio: 220 / 160; --orn-right: url('../assets/art/infinity.svg'); --orn-r-ratio: 220 / 160; }
-.daily          { --orn-left: url('../assets/art/flourish.svg'); --orn-l-ratio: 200 / 420; --orn-right: url('../assets/art/letter.svg'); --orn-r-ratio: 1; }
-.poems          { --orn-left: url('../assets/art/rose-vine.svg'); --orn-right: url('../assets/art/flourish.svg'); --orn-r-ratio: 200 / 420; }
-.special        { --orn-left: url('../assets/art/hearts-arrow.svg'); --orn-l-ratio: 220 / 200; --orn-right: url('../assets/art/infinity.svg'); --orn-r-ratio: 220 / 160; }
-.final          { --orn-left: url('../assets/art/rose-vine.svg'); --orn-right: url('../assets/art/rose-vine.svg'); }
+/* Swans already face each other: don't mirror them */
+.special::after { transform: none; }
 
-/* Keep the art out of the way of text on narrow screens */
-@media (max-width: 760px) {
-    .section::before, .section::after, .hero .orn-l, .hero .orn-r { --orn-w: 64px; opacity: 0.13; }
+/* Keep the art out of the way of the text on narrow screens */
+@media (max-width: 900px) {
+    .section::before, .section::after, .hero .orn-l, .hero .orn-r { opacity: 0.18; }
+    :root { --w-tall: 70px; --w-heart: 100px; --w-swans: 110px; --w-wreath: 80px; }
 }

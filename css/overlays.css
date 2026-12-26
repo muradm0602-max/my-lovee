@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Overlays: dialogs, lightbox, music player, toast
+   Overlays: dialogs, music player, toast
    ========================================================================== */
 
 dialog { border: 0; background: transparent; color: inherit; max-width: 100vw; max-height: 100vh; margin: auto; padding: 20px; overflow: visible; }
@@ -27,11 +27,6 @@ dialog[open] { display: flex; }
     background: rgba(205, 164, 94, 0.15); border: 1px solid var(--gold-soft); transition: background 0.2s;
 }
 .dialog-close:hover { background: rgba(205, 164, 94, 0.3); }
-
-/* Lightbox */
-.lightbox { padding: 0; }
-.lightbox img { max-width: 94vw; max-height: 88vh; margin: auto; border-radius: var(--radius); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7); animation: popIn 0.5s var(--ease); }
-.lightbox .dialog-close { position: fixed; top: 18px; right: 18px; }
 
 /* Music player */
 .music {

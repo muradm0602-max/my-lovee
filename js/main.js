@@ -5,7 +5,6 @@ import { startAmbient, createBurst } from './effects.js';
 import { renderReasons, renderTimeline, renderPoems } from './content.js';
 import { startCountdown } from './countdown.js';
 import { initDaily } from './daily.js';
-import { initGallery } from './gallery.js';
 import { initMusic } from './music.js';
 
 const loadJSON = (name) => fetch('data/' + name + '.json').then((r) => {
@@ -46,7 +45,6 @@ async function boot() {
         renderReasons(reasons);
         renderTimeline(timeline);
         renderPoems(poems);
-        initGallery(config);
         initDaily(notes, config.dailyNotesStartDate);
         startCountdown(new Date(config.startDate));
         initMusic(config.youtubeVideoId);
